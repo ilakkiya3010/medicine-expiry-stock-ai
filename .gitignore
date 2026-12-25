@@ -1,0 +1,16 @@
+backend-springboot/target/
+*.class
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+backend-springboot/src/main/resources/application.properties
+backend-springboot/src/DBConnection.java
+ml-model/*.csv
+ml-model/*.pkl
+ml-model/models/*.pkl

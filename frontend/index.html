@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedAI | Medicine Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand">
+    <div class="brand-icon">
+        <img src="assets/medai-logo.png" alt="MedAI Logo">
+    </div>
+
+    <div class="brand-text">
+        <h2>MedAI</h2>
+        <span>INTELLIGENCE SYSTEM</span>
+    </div>
+</div>
+            <div>
+                <h2>MedAI</h2>
+                <span>INTELLIGENCE SYSTEM</span>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active">▦ <span>Dashboard</span></a>
+            <a href="#medicines" class="nav-link">▤ <span>Medicines</span></a>
+            <a href="#add-medicine" class="nav-link">＋ <span>Add Medicine</span></a>
+            <a href="#expiry" class="nav-link">◷ <span>Expiry Alerts</span></a>
+            <a href="#stock" class="nav-link">▥ <span>Stock Prediction</span></a>
+            <a href="#ai-prediction" class="nav-link">✧ <span>AI Prediction</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="online-dot"></span>
+                System Online
+                <small>AI Engine Active</small>
+            </div>
+            <p>MEDAI v1.0.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <p class="breadcrumb">Workspace / Overview</p>
+                <h1>Dashboard Overview</h1>
+                <p class="sub-heading">Medicine inventory intelligence at a glance.</p>
+            </div>
+
+            <div class="profile">
+                <div class="notification">♧</div>
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Inventory Manager</small>
+                </div>
+            </div>
+        </header>
+
+        <section id="dashboard">
+            <div class="section-heading">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Real-time inventory summary</p>
+                </div>
+                <span class="live-label"><span class="online-dot"></span> LIVE DATA</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card blue-card">
+                    <div class="stat-top"><span>Total Medicines</span><span class="stat-icon">▤</span></div>
+                    <h2 id="totalMedicines">0</h2>
+                    <p>Registered medicines</p>
+                </div>
+
+                <div class="stat-card purple-card">
+                    <div class="stat-top"><span>Low Stock</span><span class="stat-icon">▥</span></div>
+                    <h2 id="lowStock">0</h2>
+                    <p>Need restocking</p>
+                </div>
+
+                <div class="stat-card orange-card">
+                    <div class="stat-top"><span>Expiring Soon</span><span class="stat-icon">◷</span></div>
+                    <h2 id="expiringSoon">0</h2>
+                    <p>Expiry approaching</p>
+                </div>
+
+                <div class="stat-card red-card">
+                    <div class="stat-top"><span>Expired</span><span class="stat-icon">⚠</span></div>
+                    <h2 id="expired">0</h2>
+                    <p>Require attention</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="add-medicine" class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Add New Medicine</h2>
+                    <p>Register a medicine in your inventory</p>
+                </div>
+                <span class="panel-icon">＋</span>
+            </div>
+
+            <form id="medicineForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Medicine Name</label>
+                        <input type="text" id="medicineName" placeholder="e.g. Paracetamol" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Batch Number</label>
+                        <input type="text" id="batchNumber" placeholder="e.g. PCM101" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Manufacturing Date</label>
+                        <input type="date" id="manufacturingDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="date" id="expiryDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" id="quantity" min="0" placeholder="Enter quantity" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Minimum Stock</label>
+                        <input type="number" id="minimumStock" min="0" placeholder="Enter minimum stock" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Supplier Name</label>
+                        <input type="text" id="supplierName" placeholder="Enter supplier name" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <p id="formMessage"></p>
+                    <button type="submit" class="primary-button">＋ Add Medicine</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="medicines" class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Medicine Inventory</h2>
+                    <p>Manage all registered medicines</p>
+                </div>
+                <span class="table-label">INVENTORY</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Medicine Name</th>
+                            <th>Batch</th>
+                            <th>Quantity</th>
+                            <th>Minimum Stock</th>
+                            <th>Expiry Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="medicineTable">
+                        <tr><td colspan="7">Loading medicines...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="stock" class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Stock Prediction</h2>
+                    <p>Inventory levels and restocking alerts</p>
+                </div>
+                <span class="panel-icon">▥</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Current Stock</th>
+                            <th>Minimum Stock</th>
+                            <th>Required Stock</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stockTable">
+                        <tr><td colspan="5">Loading stock data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="expiry" class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Expiry Alerts</h2>
+                    <p>Monitor medicine expiry dates</p>
+                </div>
+                <span class="panel-icon">◷</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Batch</th>
+                            <th>Expiry Date</th>
+                            <th>Days Remaining</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expiryTable">
+                        <tr><td colspan="5">Loading expiry alerts...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="ai-prediction" class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>AI Sales Prediction</h2>
+                    <p>Machine learning based medicine category sales estimates</p>
+                </div>
+                <span class="ai-label">✧ AI POWERED</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Medicine Category</th>
+                            <th>Predicted Sales</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mlPredictionTable">
+                        <tr><td colspan="2">Loading AI predictions...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <span>© 2026 MedAI Medicine Intelligence System</span>
+            <span>Powered by Java • Python • Machine Learning</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
